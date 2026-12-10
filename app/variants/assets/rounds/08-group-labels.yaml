@@ -1,8 +1,0 @@
-title: "Group labels"
-axes:
-  - id: labels
-    label: "Group labels"
-    options:
-      - {id: mono, label: "Mono"}
-      - {id: caps, label: "Caps"}
-      - {id: chip, label: "Chip"}

@@ -6,6 +6,7 @@
 :root {
   --accent: var(--leaf);
   --line: var(--sage);
+  --fill: color-mix(in srgb, var(--sage) 14%, var(--paper));
 }
 
 @layer page {
@@ -28,7 +29,12 @@
   }
 
   header {
+    isolation: isolate;
     --name-line: calc(2.25rem * 1.25);
+    /* The headline's row starts half a name line below the top rail, so the
+       bottom gap gets that half back to center the text between the rails. */
+    --headline-top: 5pt;
+    --headline-bottom: calc(var(--headline-top) + var(--name-line) / 2);
 
     display: grid;
     grid-template-rows: calc(var(--name-line) / 2) calc(var(--name-line) / 2) auto auto;
@@ -46,19 +52,37 @@
     content: "";
   }
 
+  /* The headline band keeps the same gap to both rails, measured past the
+     contact line's half-height, so the name hangs into its top. */
+  header::after {
+    --y: calc(var(--rail) / 2 + var(--band-offset));
+
+    z-index: -1;
+    grid-area: 2 / 1 / 4 / -1;
+    margin: var(--y) calc(var(--rail) + var(--fill-gap)) var(--y)
+      calc(var(--inset) + var(--rail) + var(--fill-gap));
+    background: var(--fill);
+    content: "";
+  }
+
+  /* Paper only where the name crosses the rails, so the band shows below it. */
   header h1 {
     position: relative;
     grid-area: name;
     justify-self: start;
     padding-right: 6pt;
-    background: var(--paper);
+    background:
+      linear-gradient(var(--paper), var(--paper)) top / 100% calc(50% + var(--rail) + 1pt)
+        no-repeat,
+      linear-gradient(var(--paper), var(--paper)) left / calc(var(--inset) + var(--rail) + 1pt)
+        100% no-repeat;
   }
 
   .headline {
     position: relative;
     grid-area: headline;
     align-self: center;
-    padding: 7pt calc(var(--frame-pad) + 8pt) 17pt
+    padding: var(--headline-top) calc(var(--frame-pad) + 8pt) var(--headline-bottom)
       calc(var(--inset) + var(--rail) + var(--frame-pad) + 8pt);
   }
 
@@ -93,8 +117,8 @@
 
   .icon {
     flex: none;
-    width: 1.1em;
-    height: 1.1em;
+    width: 1em;
+    height: 1em;
   }
 
   header .summary {
@@ -106,6 +130,20 @@
     --rail: 0.75pt;
     --inset: 0.5ch;
     --frame-pad: 10pt;
+
+    /* Fills sit inside the frame with a gap, so they never touch the rails or
+       the paper-backed text that breaks them. */
+    --fill-gap: 4pt;
+    --fill-x: calc(var(--frame-pad) - var(--fill-gap));
+    --fill-y: 3pt;
+    /* Where fills end: past the widest left-column text, short of the dates
+       and locations. */
+    --fill-right: 110pt;
+    /* From a rail's center to the top of the first fill below it: past the
+       contact line on the header's bottom rail, plus an inset. Shared by the
+       header and every section. */
+    --channel-half: calc(0.9rem * 1.32 / 2);
+    --band-offset: calc(var(--rail) / 2 + var(--channel-half) + 2pt);
   }
 
   main > section {
@@ -125,7 +163,8 @@
   main > section > h2 {
     position: relative;
     width: fit-content;
-    margin: calc(-0.5lh - var(--rail) / 2) 0 3pt
+    /* The first fill starts as far below the rail as the headline band does. */
+    margin: calc(-0.5lh - var(--rail) / 2) 0 calc(var(--band-offset) + var(--fill-y) - 0.5lh)
       calc(-1 * (var(--inset) + var(--rail) + var(--frame-pad)));
     padding-right: 6pt;
     background: var(--paper);
@@ -134,8 +173,16 @@
     text-transform: uppercase;
   }
 
+  /* Highlight groups: bands that break up the job. */
   h4 {
-    margin-top: 6pt;
+    margin: 3pt var(--fill-right) 0 calc(-1 * var(--fill-x));
+    padding: 1.5pt var(--fill-x);
+    background: var(--fill);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
   }
 
   article {
@@ -145,13 +192,39 @@
     column-gap: 12pt;
   }
 
+  /* Heads of jobs and schools: a band behind the left column, stopping short
+     of the dates. */
+  article {
+    isolation: isolate;
+  }
+
+  article::before {
+    z-index: -1;
+    grid-area: 1 / 1 / 3 / -1;
+    align-self: stretch;
+    margin: calc(-1 * var(--fill-y)) var(--fill-right) calc(-1 * var(--fill-y))
+      calc(-1 * var(--fill-x));
+    background: var(--fill);
+    content: "";
+  }
+
   article > * {
     grid-column: 1 / -1;
   }
 
   article > h3,
-  article > .credential {
+  article > .credential,
+  article > .roles {
     grid-column: 1;
+  }
+
+  article > h3 {
+    grid-row: 1;
+  }
+
+  article > .credential,
+  article > .roles {
+    grid-row: 2;
   }
 
   article > .period {
@@ -181,13 +254,38 @@
   }
 
   .job > .summary {
-    margin-top: 4pt;
+    margin-top: calc(var(--fill-y) + 3pt);
+  }
+
+  .school > .details {
+    margin-top: calc(var(--fill-y) + 1pt);
   }
 
   dl {
     display: grid;
     grid-template-columns: max-content 1fr;
     column-gap: 12pt;
+  }
+
+  /* Skill names: one continuous column behind the names. */
+  .skills dl {
+    margin-block: calc(-1 * var(--fill-y));
+  }
+
+  .skills dt {
+    margin-left: calc(-1 * var(--fill-x));
+    padding: 0 6pt 0 var(--fill-x);
+    background: var(--fill);
+  }
+
+  .skills dt:first-of-type,
+  .skills dt:first-of-type + dd {
+    padding-top: var(--fill-y);
+  }
+
+  .skills dt:last-of-type,
+  .skills dt:last-of-type + dd {
+    padding-bottom: var(--fill-y);
   }
 
   @media screen {

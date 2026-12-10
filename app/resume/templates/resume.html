@@ -1,6 +1,6 @@
 {%- set p = resume.profile -%}
 <!doctype html>
-<html lang="en"{% if design %} {{ design.selection.attributes }}{% endif %}>
+<html lang="en"{% if design and design.selection %} {{ design.selection.attributes }}{% endif %}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,7 +13,7 @@
   {% include "variants/panel.html" %}
   <header>
     <h1>{{ p.name }}</h1>
-    {% if p.headline %}<p class="headline large fg-stone">{{ p.headline | md }}</p>{% endif %}
+    {% if p.headline %}<p class="headline large">{{ p.headline | md }}</p>{% endif %}
     {%- set link_icons = {"github.com": "git-branch"} %}
     <address class="contact small">
       <ul class="channels">
