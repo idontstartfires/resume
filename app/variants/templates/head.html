@@ -1,0 +1,5 @@
+{%- if design %}
+<link rel="stylesheet" href="{{ url_for('variants', path='panel.css') }}">
+<link rel="stylesheet" href="{{ url_for('variants', path='rounds/' ~ design.selection.round.id ~ '.css') }}">
+<script src="{{ url_for('variants', path='panel.js') }}" defer></script>
+{%- endif %}

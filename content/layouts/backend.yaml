@@ -1,0 +1,8 @@
+title: Backend
+sections:
+  - experience:
+      tags: [backend, distributed]
+  - skills:
+      tags: [backend]
+      include: [backend, languages, infra]
+  - education

@@ -1,0 +1,121 @@
+company: Untill
+roles:
+  - title: Head of Software
+    start: 2025-09
+    end: 2026-11
+  - title: Vision Engineer
+    start: 2019-12
+    end: 2025-09
+  - title: Intern
+    start: 2018-09
+    end: 2019-12
+summary: >
+  Commercial indoor vertical farm growing packaged salad greens; a startup of
+  about ten people that closed in November 2026. I was its only software engineer
+  from December 2019 and one of the five people who built and launched the farm.
+  I designed, built, and ran all of its software, from purchasing to the
+  machines, through three years of twice-weekly harvests.
+
+highlights:
+  - id: web-app
+    category: Web platform
+    text: >
+      Built the web application that ran the business side of the farm, starting in
+      2020 ahead of its 2023 launch: purchasing, sales, inventory, production
+      planning, packaging, and shipping.
+  - id: planning
+    category: Web platform
+    text: >
+      Designed production planning for crops that could be harvested up to three
+      times, dividing tower space between new plantings and returning ones.
+      Finalizing a plan generated the operators' work orders.
+  - id: traceability
+    category: Web platform
+    text: >
+      Tracked materials by lot from delivered seed through seed mixes, harvested
+      crops, packages, and shipments.
+  - id: platform
+    category: Web platform
+    text: >
+      Migrated a Flask monolith in stages to four FastAPI services on Google App
+      Engine, so a large rework of one area could ship without touching the rest.
+      Shared Python libraries gave them a typed, validated data layer over MongoDB.
+
+  - id: farm-control
+    category: Machine control
+    text: >
+      Built the control system that ran the farm's conveyors, lifts, seeding,
+      irrigation, and lighting from its first day in 2023. Used Python on industrial
+      computers instead of PLCs, so one engineer could build both the cloud and
+      machine sides.
+  - id: transfers
+    category: Machine control
+    text: >
+      Automated moving growing boxes between seeding, four six-level towers, and
+      harvest. Launched in 2023 with one transfer at a time, which left the harvester
+      waiting minutes for each box, then redesigned the control and cloud software to
+      run transfers in parallel in 2024. Harvesting, not software, then set the pace:
+      about 80 boxes in just over two hours.
+  - id: workers
+    category: Machine control
+    tags: [backend, distributed, architecture]
+    text: >
+      Kept parallel operations from commanding the same equipment by giving each
+      machine a worker that ran one procedure at a time, refused conflicting
+      requests, and returned its outputs to a fallback state on errors.
+  - id: fault-handling
+    category: Machine control
+    tags: [backend, distributed]
+    text: >
+      Kept irrigation running through internet outages by moving controller
+      coordination from the cloud to direct ZeroMQ messaging in 2025, with
+      heartbeats that shut off pumps when a valve stopped responding.
+  - id: operations
+    category: Machine control
+    tags: [backend, distributed]
+    text: >
+      Supported the live farm remotely, with PagerDuty alerts for irrigation faults,
+      low tanks, and offline controllers.
+  - id: drivers
+    category: Machine control
+    tags: [backend, embedded]
+    text: >
+      Wrote the hardware drivers, and built simulated controllers for trying out
+      workflows without the equipment.
+  - id: water-room
+    category: Machine control
+    tags: [backend, distributed, architecture]
+    text: >
+      Modeled the water room as a graph of pipes, pumps, and valves, so filling a
+      tank found a route to the water supply and reserved the equipment along it.
+      Released in the farm's last week.
+
+  - id: guided-tasks
+    category: Operator interfaces
+    text: >
+      Built guided workflows for manual work such as seed mixing, water tank
+      changeovers, and fertilizer prep, which calculated each amount and checked the
+      weights operators entered. Some had existed only in one person's head or notebook.
+  - id: operator-interface
+    category: Operator interfaces
+    text: >
+      Designed the tablet screens operators used daily to run seeding, harvesting,
+      and equipment, revising them with the operations lead. WebSockets kept every
+      screen in sync with the machines.
+
+  - id: prototypes
+    category: Research and teamwork
+    tags: [embedded, vision, robotics]
+    text: >
+      Prototyped an ESP32 crop camera, a CNN to estimate harvest weight, and
+      depth-camera guidance for a robot arm.
+  - id: interns
+    category: Research and teamwork
+    text: >
+      Managed and mentored two successive college interns on the camera hardware in
+      2025.
+  - id: troubleshooting
+    category: Research and teamwork
+    text: >
+      Helped solve mechanical, electrical, and growing problems beyond the software,
+      such as boxes sticking as they left the lifts.

@@ -1,0 +1,46 @@
+{%- set p = resume.profile -%}
+<!doctype html>
+<html lang="en"{% if design %} {{ design.selection.attributes }}{% endif %}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ p.name }}{% if resume.title %} · {{ resume.title }}{% endif %}</title>
+  <link rel="stylesheet" href="{{ url_for('assets', path='app.css') }}">
+  <link rel="stylesheet" href="{{ url_for('resume-assets', path='resume.css') }}">
+  {% include "variants/head.html" %}
+</head>
+<body>
+  {% include "variants/panel.html" %}
+  <header>
+    <h1>{{ p.name }}</h1>
+    {% if p.headline %}<p class="headline large fg-stone">{{ p.headline | md }}</p>{% endif %}
+    {%- set link_icons = {"github.com": "git-branch"} %}
+    <address class="contact small">
+      <ul class="channels">
+        {%- if p.location %}
+        <li class="town">{% include "resume/icons/map-pin.svg" %}<span>{{ p.location }}</span></li>
+        {%- endif %}
+        {%- if p.phone %}
+        <li class="phone"><a href="tel:{{ p.phone }}">{% include "resume/icons/phone.svg" %}<span>{{ p.phone }}</span></a></li>
+        {%- endif %}
+        {%- if p.email %}
+        <li class="email"><a href="mailto:{{ p.email }}">{% include "resume/icons/mail.svg" %}<span>{{ p.email }}</span></a></li>
+        {%- endif %}
+        {%- for link in p.links %}
+        {%- set icon = link_icons.get(link.host) %}
+        <li class="link"><a href="{{ link.url }}">{% if icon %}{% include "resume/icons/" ~ icon ~ ".svg" %}{% endif %}<span>{{ link.display }}</span></a></li>
+        {%- endfor %}
+      </ul>
+    </address>
+    {% if p.summary %}<p class="summary">{{ p.summary | md }}</p>{% endif %}
+  </header>
+  <main>
+    {% for section in resume.sections if section.items %}
+    <section class="{{ section.name }}">
+      <h2>{{ section.title }}</h2>
+      {% include "resume/sections/" ~ section.name ~ ".html" %}
+    </section>
+    {% endfor %}
+  </main>
+</body>
+</html>

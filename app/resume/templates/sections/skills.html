@@ -1,0 +1,6 @@
+<dl>
+  {%- for item in section.items %}
+  <dt>{{ item.name | md }}</dt>
+  <dd>{% for s in item.skills %}{{ s | md }}{% if not loop.last %}, {% endif %}{% endfor %}</dd>
+  {%- endfor %}
+</dl>

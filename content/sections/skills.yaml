@@ -1,0 +1,17 @@
+- id: languages
+  name: Languages
+  skills: [Python, JavaScript, HTML/CSS, Rust, C/C++, some Go]
+- id: backend
+  name: Backend
+  skills: [FastAPI, Flask, Pydantic, MongoDB, Redis, WebSockets, Server-Sent Events, ZeroMQ]
+- id: frontend
+  name: Frontend
+  tags: [frontend]
+  skills: [Jinja, HTMX, Web Components]
+- id: infra
+  name: Infrastructure
+  skills: [Google Cloud / App Engine, Docker, Linux, Git]
+- id: hardware
+  name: Hardware and vision
+  tags: [embedded, vision, robotics]
+  skills: [Revolution Pi, Raspberry Pi, ESP32 / ESP-IDF, I2C/SPI, OpenCV]

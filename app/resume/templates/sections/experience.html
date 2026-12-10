@@ -1,0 +1,17 @@
+{% for item in section.items %}
+<article class="job" id="{{ item.id }}">
+  <h3 class="company">{{ item.company | md }}</h3>
+  {% include "resume/sections/_period.html" %}
+  {% if item.location %}<p class="location fg-stone">{{ item.location | md }}</p>{% endif %}
+  <p class="roles">
+    {%- for role in item.roles %}
+    {%- if not loop.first %}<span class="sep fg-stone" aria-hidden="true"> · </span>{% endif -%}
+    <span class="role"><strong class="title">{{ role.title | md }}</strong>
+      <span class="years mono small fg-stone"><time datetime="{{ role.start.strftime("%Y-%m") }}">{{ role.start.year }}</time>–
+      {%- if role.end %}<time datetime="{{ role.end.strftime("%Y-%m") }}">{{ role.end.year }}</time>{% else %}Present{% endif %}</span></span>
+    {%- endfor %}
+  </p>
+  {% if item.summary %}<p class="summary">{{ item.summary | md }}</p>{% endif %}
+  {% include "resume/sections/_highlights.html" %}
+</article>
+{% endfor %}

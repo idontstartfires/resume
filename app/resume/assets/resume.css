@@ -1,0 +1,205 @@
+@page {
+  size: letter;
+  margin: 0.45in 0.6in;
+}
+
+:root {
+  --accent: var(--leaf);
+  --line: var(--sage);
+}
+
+@layer page {
+  html {
+    font-size: 9.25pt;
+    print-color-adjust: exact;
+  }
+
+  body {
+    line-height: 1.32;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  li,
+  .school {
+    break-inside: avoid;
+  }
+
+  header {
+    --name-line: calc(2.25rem * 1.25);
+
+    display: grid;
+    grid-template-rows: calc(var(--name-line) / 2) calc(var(--name-line) / 2) auto auto;
+    grid-template-areas:
+      "name"
+      "name"
+      "headline"
+      "channels";
+  }
+
+  header::before {
+    grid-area: 2 / 1 / 4 / -1;
+    margin-left: var(--inset);
+    border: var(--rail) solid var(--line);
+    content: "";
+  }
+
+  header h1 {
+    position: relative;
+    grid-area: name;
+    justify-self: start;
+    padding-right: 6pt;
+    background: var(--paper);
+  }
+
+  .headline {
+    position: relative;
+    grid-area: headline;
+    align-self: center;
+    padding: 7pt calc(var(--frame-pad) + 8pt) 17pt
+      calc(var(--inset) + var(--rail) + var(--frame-pad) + 8pt);
+  }
+
+  .contact {
+    display: contents;
+    font-style: normal;
+  }
+
+  .channels {
+    position: relative;
+    display: flex;
+    grid-area: channels;
+    justify-content: space-evenly;
+    gap: 8pt;
+    margin: calc(-0.5lh - var(--rail) / 2) 0 0 var(--inset);
+    padding: 0;
+    list-style: none;
+  }
+
+  .channels > li {
+    padding: 0 6pt;
+    background: var(--paper);
+    color: var(--accent);
+  }
+
+  .channels > li,
+  .channels a {
+    display: flex;
+    align-items: center;
+    gap: 4pt;
+  }
+
+  .icon {
+    flex: none;
+    width: 1.1em;
+    height: 1.1em;
+  }
+
+  header .summary {
+    grid-column: 1 / -1;
+    margin-top: 4pt;
+  }
+
+  :root {
+    --rail: 0.75pt;
+    --inset: 0.5ch;
+    --frame-pad: 10pt;
+  }
+
+  main > section {
+    position: relative;
+    margin-top: 14pt;
+    padding: 0 0 2pt calc(var(--inset) + var(--rail) + var(--frame-pad));
+    border-top: var(--rail) solid var(--line);
+  }
+
+  main > section::before {
+    position: absolute;
+    inset: 0 auto 0 var(--inset);
+    border-left: var(--rail) solid var(--line);
+    content: "";
+  }
+
+  main > section > h2 {
+    position: relative;
+    width: fit-content;
+    margin: calc(-0.5lh - var(--rail) / 2) 0 3pt
+      calc(-1 * (var(--inset) + var(--rail) + var(--frame-pad)));
+    padding-right: 6pt;
+    background: var(--paper);
+    font-size: 1rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  h4 {
+    margin-top: 6pt;
+  }
+
+  article {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    column-gap: 12pt;
+  }
+
+  article > * {
+    grid-column: 1 / -1;
+  }
+
+  article > h3,
+  article > .credential {
+    grid-column: 1;
+  }
+
+  article > .period {
+    grid-area: 1 / 2;
+  }
+
+  article > .location {
+    grid-area: 2 / 2;
+  }
+
+  .period,
+  .location {
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .roles .role {
+    white-space: nowrap;
+  }
+
+  .roles .years {
+    margin-left: 4pt;
+  }
+
+  .roles .sep {
+    margin: 0 6pt;
+  }
+
+  .job > .summary {
+    margin-top: 4pt;
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    column-gap: 12pt;
+  }
+
+  @media screen {
+    html {
+      background: var(--mist);
+    }
+
+    body {
+      max-width: 8.5in;
+      min-height: 11in;
+      margin: 24px auto;
+      padding: 0.5in 0.6in;
+    }
+  }
+}

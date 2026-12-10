@@ -1,0 +1,27 @@
+{%- if design %}
+{%- set selection = design.selection %}
+<form class="variants" method="get" aria-label="Design variants" data-variants>
+  <div class="variants-round">
+    <label>
+      <span class="variants-label">Round</span>
+      <select name="round">
+        {%- for r in design.rounds %}
+        <option value="{{ r.id }}"{% if r.id == selection.round.id %} selected{% endif %}>{{ r.title }}</option>
+        {%- endfor %}
+      </select>
+    </label>
+    <a class="variants-reset" href="?round={{ selection.round.id }}">Defaults</a>
+  </div>
+  {%- for axis in selection.round.axes %}
+  <fieldset>
+    <legend class="variants-label">{{ axis.label }}</legend>
+    <div class="variants-options">
+      {%- for option in axis.options %}
+      <label><input type="radio" name="{{ axis.id }}" value="{{ option.id }}"{% if selection.options[axis.id] == option.id %} checked{% endif %}><span>{{ option.label }}</span></label>
+      {%- endfor %}
+    </div>
+  </fieldset>
+  {%- endfor %}
+  <noscript><button>Apply</button></noscript>
+</form>
+{%- endif %}
