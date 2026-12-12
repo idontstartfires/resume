@@ -1,16 +1,17 @@
+{%- macro month(d) %}<time datetime="{{ d.strftime("%Y-%m") }}">{{ d.strftime("%b %Y") }}</time>{% endmacro -%}
 {% for item in section.items %}
 <article class="job" id="{{ item.id }}">
   <h3 class="company">{{ item.company | md }}</h3>
-  {% include "resume/sections/_period.html" %}
   {% if item.location %}<p class="location fg-stone">{{ item.location | md }}</p>{% endif %}
-  <p class="roles">
+  <ol class="roles">
     {%- for role in item.roles %}
-    {%- if not loop.first %}<span class="sep fg-stone" aria-hidden="true"> · </span>{% endif -%}
-    <span class="role"><strong class="title">{{ role.title | md }}</strong>
-      <span class="years mono small fg-stone"><time datetime="{{ role.start.strftime("%Y-%m") }}">{{ role.start.year }}</time>–
-      {%- if role.end %}<time datetime="{{ role.end.strftime("%Y-%m") }}">{{ role.end.year }}</time>{% else %}Present{% endif %}</span></span>
+    {%- set end = role.end or item.end %}
+    <li class="role" style="--months: {{ ((end.year - role.start.year) * 12 + end.month - role.start.month) if end else 12 }}">
+      <strong class="title">{{ role.title | md }}</strong>
+      <span class="dates small fg-stone"><span class="start">{{ month(role.start) }}</span><span class="dash">–</span><span class="end">{% if role.end %}{{ month(role.end) }}{% else %}Present{% endif %}</span></span>
+    </li>
     {%- endfor %}
-  </p>
+  </ol>
   {% if item.summary %}<p class="summary">{{ item.summary | md }}</p>{% endif %}
   {% include "resume/sections/_highlights.html" %}
 </article>

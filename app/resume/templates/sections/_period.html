@@ -1,5 +1,5 @@
 {%- if item.start or item.end -%}
-<p class="period mono small fg-stone">
+<p class="period small fg-stone">
   {%- if item.start %}<time datetime="{{ item.start.strftime("%Y-%m") }}">{{ item.start.strftime("%b %Y") }}</time> – {% endif -%}
   {%- if item.end %}<time datetime="{{ item.end.strftime("%Y-%m") }}">{{ item.end.strftime("%b %Y") }}</time>{% else %}Present{% endif -%}
 </p>
