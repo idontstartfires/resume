@@ -1,0 +1,12 @@
+{% for item in section.items %}
+<article class="project" id="project-{{ item.id }}">
+  <h3>
+    {%- if item.url -%}
+    <a href="{{ item.url }}"><span>{{ item.name }}</span>{% include "resume/icons/git-branch.svg" %}</a>
+    {%- else -%}
+    {{ item.name }}
+    {%- endif -%}
+  </h3>
+  <p>{{ item.summary | md }}</p>
+</article>
+{% endfor %}

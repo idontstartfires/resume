@@ -129,6 +129,12 @@ class SkillGroup(Item):
     skills: tuple[Inline, ...]
 
 
+class Project(Item):
+    name: Inline
+    summary: Inline
+    url: HttpUrl | None = None
+
+
 class Link(ClosedModel):
     label: Inline
     url: HttpUrl

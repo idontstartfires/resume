@@ -36,6 +36,7 @@ class Axis(ClosedModel):
     id: Id
     label: str
     options: tuple[Option, ...] = Field(min_length=2)
+    reload: bool = False
 
     @model_validator(mode="after")
     def _check(self) -> Self:
@@ -86,6 +87,10 @@ class Selection(ClosedModel):
 
     round: Round
     options: Mapping[Axis.Id, Option.Id]
+
+    @property
+    def query_params(self) -> dict[str, str]:
+        return {ROUND_PARAM: self.round.id, **self.options}
 
     @property
     def attributes(self) -> Markup:

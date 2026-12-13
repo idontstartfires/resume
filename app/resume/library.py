@@ -9,7 +9,7 @@ from pydantic import BaseModel, ValidationError
 from app.models import ClosedModel
 
 from .manifest import Manifest
-from .models import Education, Item, Job, Profile, SkillGroup
+from .models import Education, Item, Job, Profile, Project, SkillGroup
 
 
 class DataError(Exception):
@@ -24,6 +24,7 @@ class SectionType(ClosedModel):
 
 SECTIONS: Mapping[str, SectionType] = {
     "experience": SectionType(model=Job, title="Experience", newest_first=True),
+    "projects": SectionType(model=Project, title="Projects"),
     "education": SectionType(model=Education, title="Education", newest_first=True),
     "skills": SectionType(model=SkillGroup, title="Skills"),
 }

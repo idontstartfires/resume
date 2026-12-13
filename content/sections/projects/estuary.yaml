@@ -1,0 +1,4 @@
+name: Estuary
+summary: >
+  Built a C++ game engine from scratch with a Vulkan renderer, SDL windowing
+  and input, an ImGui interface, and an entity-component system.

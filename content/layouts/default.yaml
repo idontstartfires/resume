@@ -1,4 +1,6 @@
 sections:
   - experience
+  - projects:
+      include: [resume-as-code, latte, estuary]
   - skills
   - education

@@ -1,6 +1,6 @@
-{%- if design and design.selection %}
 {%- set selection = design.selection %}
-<form class="variants" method="get" aria-label="Design variants" data-variants>
+<form class="variants" method="get" aria-label="Resume display" data-variants>
+  {% if selection %}
   <div class="variants-round">
     <label>
       <span class="variants-label">Round</span>
@@ -10,18 +10,23 @@
         {%- endfor %}
       </select>
     </label>
-    <a class="variants-reset" href="?round={{ selection.round.id }}">Defaults</a>
+    <a class="variants-link" href="?round={{ selection.round.id }}{% if preview %}&amp;preview=true{% endif %}">Defaults</a>
   </div>
   {%- for axis in selection.round.axes %}
   <fieldset>
     <legend class="variants-label">{{ axis.label }}</legend>
     <div class="variants-options">
       {%- for option in axis.options %}
-      <label><input type="radio" name="{{ axis.id }}" value="{{ option.id }}"{% if selection.options[axis.id] == option.id %} checked{% endif %}><span>{{ option.label }}</span></label>
+      <label><input type="radio" name="{{ axis.id }}" value="{{ option.id }}"{% if axis.reload %} data-reload{% endif %}{% if selection.options[axis.id] == option.id %} checked{% endif %}><span>{{ option.label }}</span></label>
       {%- endfor %}
     </div>
   </fieldset>
   {%- endfor %}
+  {% endif %}
+  <label class="variants-preview">
+    <input type="checkbox" name="preview" value="true"{% if preview %} checked{% endif %}>
+    Print preview
+  </label>
+  {% if preview %}<a class="variants-link" href="{{ print_url }}" target="_blank" rel="noopener">Open PDF</a>{% endif %}
   <noscript><button>Apply</button></noscript>
 </form>
-{%- endif %}

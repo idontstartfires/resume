@@ -98,8 +98,20 @@
     gap: 10px;
   }
 
-  .variants-reset {
+  .variants-link {
     padding: 5px 0;
     color: var(--cyan);
+  }
+
+  .variants-preview {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding-block: 5px;
+    cursor: pointer;
+  }
+
+  .variants-preview input {
+    accent-color: var(--cyan);
   }
 }

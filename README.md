@@ -46,6 +46,30 @@ uv run uvicorn app:serve --factory --reload   # http://localhost:8000
 uv run python -m app.resume backend           # validate and print an outline
 ```
 
+## Rebuilding PDFs
+
+After `uv sync`, install Playwright's Chromium once.
+
+```sh
+uv run playwright install --only-shell chromium
+```
+
+Select **Print preview** in the web app to see the paginated PDF with the current
+design settings. **Open PDF** opens that preview in its own tab.
+
+These commands rebuild all layouts into `build/` or export a single layout.
+
+```sh
+uv run python -m app.resume --pdf --all
+uv run python -m app.resume backend --pdf
+```
+
+The command uses the current content and core print styles. It replaces the PDF
+named after each exported layout. Use `--output-dir PATH` to write to another
+directory.
+
+## Live reload
+
 While serving, the app watches `app/` and `content/` for non-Python changes and
 reloads open resume pages through server-sent events. Uvicorn's default `--reload`
 filter handles Python changes; the page reloads when its event stream reconnects

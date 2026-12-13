@@ -5,12 +5,17 @@ if (form) {
 
   form.addEventListener("change", (event) => {
     const input = event.target;
+    const query = new URLSearchParams(new FormData(form));
     if (input.name === "round") {
-      location.search = new URLSearchParams({ round: input.value });
+      for (const name of [...query.keys()]) {
+        if (name !== "round" && name !== "preview") query.delete(name);
+      }
+    }
+    if (input.name === "round" || input.name === "preview" || input.hasAttribute("data-reload") || query.has("preview")) {
+      location.search = query;
       return;
     }
     root.setAttribute(`data-${input.name}`, input.value);
-    const query = new URLSearchParams(new FormData(form));
     history.replaceState(null, "", `?${query}`);
   });
 

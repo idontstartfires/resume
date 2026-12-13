@@ -11,11 +11,11 @@ roles:
     start: 2018-09
     end: 2019-12
 summary: >
-  Commercial indoor vertical farm growing packaged salad greens; a startup of
-  about ten people that closed in November 2026. I was its only software engineer
-  from December 2019 and one of the five people who built and launched the farm.
-  I designed, built, and ran all of its software, from purchasing to the
-  machines, through three years of twice-weekly harvests.
+  Untill developed a vertical farming platform combining industrial automation,
+  software, and plant science research. I joined early as an intern
+  supporting cultivation R&D. During the commercial pilot farm build, I helped
+  assemble and troubleshoot equipment with our mechanical engineer. As Untill’s
+  sole software engineer, I designed, built, and ran the farm’s software.
 
 highlights:
   - id: web-app

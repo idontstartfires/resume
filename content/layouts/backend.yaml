@@ -2,6 +2,8 @@ title: Backend
 sections:
   - experience:
       tags: [backend, distributed]
+  - projects:
+      include: [resume-as-code, latte, estuary]
   - skills:
       tags: [backend]
       include: [backend, languages, infra]

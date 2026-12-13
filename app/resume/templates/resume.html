@@ -10,8 +10,11 @@
   <script src="{{ url_for('reload-assets', path='reload.js') }}" defer></script>
   {% include "variants/head.html" %}
 </head>
-<body>
+<body{% if preview %} class="print-preview"{% endif %}>
   {% include "variants/panel.html" %}
+  {% if preview %}
+  <iframe class="preview-pdf" src="{{ print_url }}" title="Resume print preview"></iframe>
+  {% endif %}
   <header>
     <h1>{{ p.name }}</h1>
     {% if p.headline %}<p class="headline large">{{ p.headline | md }}</p>{% endif %}
