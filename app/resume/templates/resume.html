@@ -7,6 +7,7 @@
   <title>{{ p.name }}{% if resume.title %} · {{ resume.title }}{% endif %}</title>
   <link rel="stylesheet" href="{{ url_for('assets', path='app.css') }}">
   <link rel="stylesheet" href="{{ url_for('resume-assets', path='resume.css') }}">
+  <script src="{{ url_for('reload-assets', path='reload.js') }}" defer></script>
   {% include "variants/head.html" %}
 </head>
 <body>

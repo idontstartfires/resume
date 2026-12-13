@@ -45,3 +45,9 @@ uv sync
 uv run uvicorn app:serve --factory --reload   # http://localhost:8000
 uv run python -m app.resume backend           # validate and print an outline
 ```
+
+While serving, the app watches `app/` and `content/` for non-Python changes and
+reloads open resume pages through server-sent events. Uvicorn's default `--reload`
+filter handles Python changes; the page reloads when its event stream reconnects
+after Uvicorn restarts the app. If you customize Uvicorn's reload includes, keep
+them disjoint from the app's non-Python watcher.

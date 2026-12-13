@@ -1,16 +1,15 @@
 """Resume content pipeline."""
 
-from pathlib import Path
-
 from fastapi import FastAPI
 
 from app.hook import cascade_all
+from app.paths import project_root
 
 from .library import DataError as DataError
 from .library import load_library, load_manifest
 from .resolve import Resume, resolve
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = project_root()
 CONTENT_DIR = ROOT / "content"
 LAYOUTS_DIR = CONTENT_DIR / "layouts"
 
