@@ -185,8 +185,7 @@
     text-transform: uppercase;
   }
 
-  /* Heads of jobs and schools: the name over the place, with the roles or
-     date to the right, all in one band; a credential follows below. */
+  /* Job and school heads share a name over a right-aligned place. */
   article {
     display: grid;
     grid-template-columns: max-content 1fr;
@@ -235,6 +234,60 @@
     margin-top: calc(var(--fill-y) + 6pt);
   }
 
+  .job::before,
+  .education .school::before {
+    grid-area: 1 / 1 / 3 / 2;
+  }
+
+  .job > :is(.company, .location),
+  .education .school > :is(.institution, .location) {
+    padding-right: 8pt;
+  }
+
+  .job > .location,
+  .education .school > .location {
+    text-align: right;
+  }
+
+  .job > .roles {
+    justify-self: start;
+  }
+
+  .education .school {
+    grid-template-columns: max-content max-content minmax(0, 1fr);
+    column-gap: 16pt;
+  }
+
+  .education .school > .credential {
+    grid-area: 1 / 2;
+    margin-top: 0;
+  }
+
+  .education .school > .period {
+    grid-area: 1 / 3;
+    justify-self: start;
+    margin-left: 8pt;
+    padding-right: 0;
+    text-align: left;
+  }
+
+  .education .school > .details {
+    grid-area: 2 / 2 / 3 / -1;
+    white-space: nowrap;
+  }
+
+  .education .detail-separator {
+    display: inline-block;
+    width: 0.26em;
+    height: 0.26em;
+    margin-inline: 0.55em;
+    border-radius: 50%;
+    background: currentColor;
+    overflow: hidden;
+    text-indent: -9999px;
+    vertical-align: 0.2em;
+  }
+
   /* Roles as a timeline, newest first. A rail runs through the titles,
      which break it the way the contact details break the header's bottom
      rail. A chevron (Lucide's chevron-left) marks each promotion, a dot each
@@ -265,7 +318,7 @@
   .roles .title {
     margin: 0 9pt;
     padding: 0 4pt;
-    background: var(--fill);
+    background: var(--paper);
     font-weight: normal;
   }
 
@@ -331,6 +384,22 @@
     margin-top: 2pt;
   }
 
+  .highlights > li {
+    position: relative;
+    list-style: none;
+  }
+
+  .highlights > li::before {
+    position: absolute;
+    left: -1.12em;
+    width: 0.8em;
+    color: var(--accent);
+    content: "❯";
+    font-size: 0.8em;
+    line-height: 1.7;
+    text-align: center;
+  }
+
   dl {
     display: grid;
     grid-template-columns: max-content 1fr;
@@ -346,6 +415,7 @@
     margin-left: calc(-1 * var(--fill-x));
     padding: 1.5pt 6pt 1.5pt var(--fill-x);
     background: var(--fill);
+    text-align: right;
   }
 
   .skills dd {

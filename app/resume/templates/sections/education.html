@@ -2,7 +2,9 @@
 <article class="school" id="{{ item.id }}">
   <h3 class="institution">{{ item.institution | md }}</h3>
   <p class="credential">{{ item.credential | md }}</p>
-  {% if item.details %}<p class="details fg-stone">{% for d in item.details %}{{ d | md }}{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
+  {% if item.details %}
+  <p class="details fg-stone">{% for d in item.details %}<span class="detail">{{ d | md }}</span>{% if not loop.last %}<span class="detail-separator" aria-hidden="true"> · </span>{% endif %}{% endfor %}</p>
+  {% endif %}
   {% include "resume/sections/_period.html" %}
   {% if item.location %}<p class="location fg-stone">{{ item.location | md }}</p>{% endif %}
   {% include "resume/sections/_highlights.html" %}
