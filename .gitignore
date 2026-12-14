@@ -6,4 +6,6 @@ build/
 docs/
 content/profile.local.yaml
 .claude/settings.local.json
+.codex/rules/
+.codex/config.toml
 .env
