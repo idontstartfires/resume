@@ -2,18 +2,15 @@
   --ink: #1b2826;
   --stone: #54635f;
   --leaf: #1f5a43;
-  --water: #0b6b7d;
   --cyan: #56bfce;
   --sage: #7fb89b;
-  --clay: #9a4527;
-  --ochre: #7a5a10;
   --mist: #e3eceb;
   --paper: #ffffff;
 
   --fg: var(--ink);
   --bg: var(--paper);
   --heading: var(--leaf);
-  --accent: var(--water);
+  --accent: var(--leaf);
   --line: var(--cyan);
 
   --sans: "Liberation Sans", Arial, Helvetica, sans-serif;

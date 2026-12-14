@@ -46,16 +46,6 @@ def resume(
         raise HTTPException(500, str(e)) from e
 
     selection = design.selection
-    if (
-        selection
-        and selection.round.id == "readability"
-        and selection.options.get("skills-position") == "top"
-    ):
-        sections = tuple(
-            sorted(resume.sections, key=lambda section: section.name != "skills")
-        )
-        resume = resume.model_copy(update={"sections": sections})
-
     print_url = request.url_for("resume_print", name=name)
     if selection:
         print_url = print_url.include_query_params(**selection.query_params)

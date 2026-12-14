@@ -1,18 +1,12 @@
 .fg-ink { color: var(--ink); }
 .fg-stone { color: var(--stone); }
 .fg-leaf { color: var(--leaf); }
-.fg-water { color: var(--water); }
-.fg-clay { color: var(--clay); }
-.fg-ochre { color: var(--ochre); }
 .fg-paper { color: var(--paper); }
 
 .bg-ink { background-color: var(--ink); }
 .bg-stone { background-color: var(--stone); }
 .bg-leaf { background-color: var(--leaf); }
-.bg-water { background-color: var(--water); }
 .bg-cyan { background-color: var(--cyan); }
-.bg-clay { background-color: var(--clay); }
-.bg-ochre { background-color: var(--ochre); }
 .bg-mist { background-color: var(--mist); }
 .bg-paper { background-color: var(--paper); }
 
@@ -27,10 +21,7 @@
 .line-ink { border-color: var(--ink); }
 .line-stone { border-color: var(--stone); }
 .line-leaf { border-color: var(--leaf); }
-.line-water { border-color: var(--water); }
 .line-cyan { border-color: var(--cyan); }
-.line-clay { border-color: var(--clay); }
-.line-ochre { border-color: var(--ochre); }
 .line-mist { border-color: var(--mist); }
 
 .mono { font-family: var(--mono); }
