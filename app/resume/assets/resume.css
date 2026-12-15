@@ -48,7 +48,7 @@
       break-inside: avoid;
     }
 
-    .category + .highlights > li:first-child,
+    .category + .highlights,
     .highlights > li:last-child {
       break-before: avoid;
     }
@@ -426,6 +426,11 @@
   .job > .summary {
     margin-top: calc(var(--fill-y) + 8pt);
     margin-bottom: 2pt;
+  }
+
+  /* Keep the heading and list in one grid item so their print breaks are coordinated. */
+  .highlight-group {
+    display: flow-root;
   }
 
   .highlights > li + li {

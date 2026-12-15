@@ -1,10 +1,12 @@
 {%- for category, highlights in item.highlight_groups %}
-{%- if category %}
-<h4 class="category">{{ category | md }}</h4>
-{%- endif %}
-<ul class="highlights">
-  {%- for h in highlights %}
-  <li>{{ h.text | md }}</li>
-  {%- endfor %}
-</ul>
+<div class="highlight-group">
+  {%- if category %}
+  <h4 class="category">{{ category | md }}</h4>
+  {%- endif %}
+  <ul class="highlights">
+    {%- for h in highlights %}
+    <li>{{ h.text | md }}</li>
+    {%- endfor %}
+  </ul>
+</div>
 {%- endfor %}
