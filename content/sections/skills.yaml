@@ -1,17 +1,20 @@
+- id: systems
+  name: Systems
+  skills: [Distributed systems, workflow orchestration, domain modeling, industrial automation]
 - id: languages
   name: Languages
-  skills: [Python, JavaScript, HTML/CSS, Rust, C/C++, some Go]
+  skills: [Python, JavaScript, Rust, C++]
 - id: backend
   name: Backend
-  skills: [FastAPI, Flask, Pydantic, MongoDB, Redis, WebSockets, Server-Sent Events, ZeroMQ]
+  skills: [FastAPI, Flask, asyncio, REST APIs, MongoDB, Redis, WebSockets, ZeroMQ]
 - id: frontend
   name: Frontend
   tags: [frontend]
-  skills: [Jinja, HTMX, Web Components]
+  skills: [HTML, CSS, Jinja, HTMX]
 - id: infra
-  name: Infrastructure
-  skills: [Google Cloud / App Engine, Docker, Linux, Git]
+  name: Cloud
+  skills: ["Google Cloud (App Engine, Artifact Registry)", Docker, Linux]
 - id: hardware
-  name: Hardware and vision
+  name: Hardware
   tags: [embedded, vision, robotics]
-  skills: [Revolution Pi, Raspberry Pi, ESP32 / ESP-IDF, I2C/SPI, OpenCV]
+  skills: [Embedded software, device drivers, ESP32, ESP-IDF]
