@@ -12,111 +12,106 @@ roles:
     end: 2019-12
 summary: >
   Untill developed a vertical farming platform combining industrial automation,
-  software, and plant science research. I joined early as an intern
-  supporting cultivation R&D. During the commercial pilot farm build, I helped
-  assemble and troubleshoot equipment with our mechanical engineer. As Untill’s
-  sole software engineer, I designed, built, and ran the farm’s software.
+  software, and plant science research. I joined as an intern helping the plant
+  biologist maintain cultivation experiments. As Untill’s sole software engineer,
+  I designed, built, and operated an integrated internal platform spanning ERP,
+  operator workflows, and industrial machine control.
 
 highlights:
-  - id: web-app
-    category: Web platform
-    text: >
-      Built the web application that ran the business side of the farm, starting in
-      2020 ahead of its 2023 launch: purchasing, sales, inventory, production
-      planning, packaging, and shipping.
-  - id: planning
-    category: Web platform
-    text: >
-      Designed production planning for crops that could be harvested up to three
-      times, dividing tower space between new plantings and returning ones.
-      Finalizing a plan generated the operators' work orders.
-  - id: traceability
-    category: Web platform
-    text: >
-      Tracked materials by lot from delivered seed through seed mixes, harvested
-      crops, packages, and shipments.
-  - id: platform
-    category: Web platform
-    text: >
-      Migrated a Flask monolith in stages to four FastAPI services on Google App
-      Engine, so a large rework of one area could ship without touching the rest.
-      Shared Python libraries gave them a typed, validated data layer over MongoDB.
-
   - id: farm-control
-    category: Machine control
+    category: Industrial Automation
     text: >
-      Built the control system that ran the farm's conveyors, lifts, seeding,
-      irrigation, and lighting from its first day in 2023. Used Python on industrial
-      computers instead of PLCs, so one engineer could build both the cloud and
-      machine sides.
+      Designed, launched, and operated the cloud-to-edge control system for a
+      four-tower vertical farm. Cloud services and local Python controllers ran
+      twice-weekly production cycles for roughly three years.
   - id: transfers
-    category: Machine control
+    category: Industrial Automation
     text: >
-      Automated moving growing boxes between seeding, four six-level towers, and
-      harvest. Launched in 2023 with one transfer at a time, which left the harvester
-      waiting minutes for each box, then redesigned the control and cloud software to
-      run transfers in parallel in 2024. Harvesting, not software, then set the pace:
-      about 80 boxes in just over two hours.
-  - id: workers
-    category: Machine control
+      Redesigned box handling from one transfer at a time to multiple transfers in
+      flight, with cloud sequencing and local controllers enforcing exclusive access
+      to shared conveyors and lifts. This eliminated routine waits for the next box
+      at the harvester, so harvesting set the pace and farm cycles finished sooner.
+  - id: fault-handling
+    category: Industrial Automation
+    tags: [backend, distributed]
+    text: >
+      Built asynchronous WebSocket messaging with Python’s asyncio for cloud commands
+      and controller feedback, then moved coordination between controllers to ZeroMQ
+      on the local network.
+      Irrigation could continue through internet outages, with heartbeat timeouts
+      to stop pumps when valve controllers lost contact.
+  - id: water-room
+    category: Industrial Automation
     tags: [backend, distributed, architecture]
     text: >
-      Kept parallel operations from commanding the same equipment by giving each
-      machine a worker that ran one procedure at a time, refused conflicting
-      requests, and returned its outputs to a fallback state on errors.
-  - id: fault-handling
-    category: Machine control
-    tags: [backend, distributed]
-    text: >
-      Kept irrigation running through internet outages by moving controller
-      coordination from the cloud to direct ZeroMQ messaging in 2025, with
-      heartbeats that shut off pumps when a valve stopped responding.
-  - id: operations
-    category: Machine control
-    tags: [backend, distributed]
-    text: >
-      Supported the live farm remotely, with PagerDuty alerts for irrigation faults,
-      low tanks, and offline controllers.
+      Integrated water room control into the farm platform, modeling the plumbing
+      to coordinate tank filling and timed reverse-osmosis draws. Added live tank
+      monitoring and guided valve changes for draws and tank maintenance.
   - id: drivers
-    category: Machine control
+    category: Industrial Automation
     tags: [backend, embedded]
     text: >
-      Wrote the hardware drivers, and built simulated controllers for trying out
-      workflows without the equipment.
-  - id: water-room
-    category: Machine control
-    tags: [backend, distributed, architecture]
-    text: >
-      Modeled the water room as a graph of pipes, pumps, and valves, so filling a
-      tank found a route to the water supply and reserved the equipment along it.
-      Released in the farm's last week.
+      Built a common hardware interface for the farm’s Python controllers, writing
+      drivers for Revolution Pi analog and digital I/O, USB scales and barcode
+      scanners, and an I2C analog-to-digital converter.
 
-  - id: guided-tasks
-    category: Operator interfaces
-    text: >
-      Built guided workflows for manual work such as seed mixing, water tank
-      changeovers, and fertilizer prep, which calculated each amount and checked the
-      weights operators entered. Some had existed only in one person's head or notebook.
   - id: operator-interface
-    category: Operator interfaces
+    category: Operator Interfaces
     text: >
-      Designed the tablet screens operators used daily to run seeding, harvesting,
-      and equipment, revising them with the operations lead. WebSockets kept every
-      screen in sync with the machines.
+      Built tablet and desktop interfaces with Jinja, HTMX, and JavaScript, using
+      WebSockets to synchronize machine state across workstations. Worked with the
+      operations lead to refine the guided seeding and harvesting screens.
+  - id: control-interface
+    category: Operator Interfaces
+    text: >
+      Built an interface operators could open from their work screens to monitor and
+      control farm systems. Its modular views shared a single WebSocket connection,
+      with event handlers scoped to each view’s lifecycle.
 
-  - id: prototypes
-    category: Research and teamwork
-    tags: [embedded, vision, robotics]
+  - id: planning
+    category: ERP and Production Operations
     text: >
-      Prototyped an ESP32 crop camera, a CNN to estimate harvest weight, and
-      depth-camera guidance for a robot arm.
+      Built production planning around growing capacity and repeat harvests.
+      Approved plans guided seeding and harvesting and generated recipe-based prep
+      orders with calculated quantities, source inventory scans, and recorded weights.
+  - id: traceability
+    category: ERP and Production Operations
+    text: >
+      Built an internal ERP for purchasing, inventory, and sales. Linked shipped
+      cases to source materials through lot and inventory-transformation records
+      and generated packing lists and invoices from cases scanned against sales orders.
+
+  - id: platform
+    category: Platform Architecture and Operations
+    text: >
+      Migrated a live Flask monolith to four FastAPI services on Google App Engine,
+      allowing changes to shared Python libraries to roll out one service at a time.
+      Built a typed MongoDB data layer with PyMongo and Pydantic for reuse across services.
+  - id: simulation
+    category: Platform Architecture and Operations
+    tags: [backend, distributed]
+    text: >
+      Built a development environment with virtual farm controllers and a web
+      interface for simulating sensor inputs and testing box transfers before
+      deploying to physical equipment.
+  - id: operations
+    category: Platform Architecture and Operations
+    tags: [backend, distributed]
+    text: >
+      Owned remote support for edge controllers, deploying updates over SSH and
+      using controller logs and PagerDuty alerts to diagnose faults and guide
+      operators through recovery.
+
   - id: interns
-    category: Research and teamwork
+    category: Crop Monitoring R&D
     text: >
-      Managed and mentored two successive college interns on the camera hardware in
-      2025.
-  - id: troubleshooting
-    category: Research and teamwork
+      Managed and mentored two college interns developing the hardware platform for
+      a crop-monitoring system. Provided requirements, helped them brainstorm and
+      debug, and coached them on software design through code reviews.
+  - id: prototypes
+    category: Crop Monitoring R&D
+    tags: [embedded, vision]
     text: >
-      Helped solve mechanical, electrical, and growing problems beyond the software,
-      such as boxes sticking as they left the lifts.
+      Wrote an ESP32 camera driver with ESP-IDF for a leafy-greens monitoring
+      prototype. Built a convolutional neural network to estimate harvest weight
+      from crop images and plant age using research-farm data.
