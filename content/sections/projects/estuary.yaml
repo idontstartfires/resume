@@ -1,4 +1,4 @@
 name: Estuary
+url: https://github.com/idontstartfires/estuary
 summary: >
-  Built a C++ game engine from scratch with a Vulkan renderer, SDL windowing
-  and input, an ImGui interface, and an entity-component system.
+  Build a small game engine in C++ with a Vulkan renderer and an entity component system.

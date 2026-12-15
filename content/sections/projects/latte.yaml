@@ -1,4 +1,6 @@
 name: Latte
 summary: >
-  Developing a shop management game in Rust and Bevy with customer queues
-  and recipe-driven café production.
+  Developing a Rust and Bevy management game where players grow one café into a
+  chain with its own production network. Drawing on my ERP work at Untill, I
+  model what each step consumes and produces to fill customer orders. Recipes
+  and equipment load from content packages.

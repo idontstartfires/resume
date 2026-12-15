@@ -1,5 +1,7 @@
 name: Resume as Code
 url: https://github.com/idontstartfires/resume
 summary: >
-  Built a FastAPI app that generates tailored resumes from one YAML content
-  library, with live HTML previews and tagged PDF export.
+  Built a FastAPI app that assembles résumés from separate YAML files for
+  experience, projects, skills, and education. Layout files set section order
+  and filter content by tag. The app renders live HTML previews and exports
+  each version to PDF.
