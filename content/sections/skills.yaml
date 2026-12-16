@@ -6,15 +6,15 @@
   skills: [Python, JavaScript, Rust, C++]
 - id: backend
   name: Backend
-  skills: [FastAPI, Flask, asyncio, REST APIs, MongoDB, Redis, WebSockets, ZeroMQ]
+  skills: [FastAPI, Flask, asyncio, REST, Pydantic, MongoDB, Redis, WebSockets, ZeroMQ]
 - id: frontend
   name: Frontend
   tags: [frontend]
   skills: [HTML, CSS, Jinja, HTMX]
 - id: infra
-  name: Cloud
+  name: Platforms
   skills: ["Google Cloud (App Engine, Artifact Registry)", Docker, Linux]
 - id: hardware
   name: Hardware
   tags: [embedded, vision, robotics]
-  skills: [Embedded software, device drivers, ESP32, ESP-IDF]
+  skills: ["Device drivers (I2C, SPI, UART)", ESP32 firmware (ESP-IDF)]

@@ -11,11 +11,11 @@ roles:
     start: 2018-09
     end: 2019-12
 summary: >
-  Untill developed a vertical farming platform combining industrial automation,
-  software, and plant science research. I joined as an intern helping the plant
-  biologist maintain cultivation experiments. As Untill’s sole software engineer,
-  I designed, built, and operated an integrated internal platform spanning ERP,
-  operator workflows, and industrial machine control.
+  Untill developed a vertical farming platform. I joined as an intern supporting plant research
+  and became the company’s sole software engineer when I moved to full-time work in December
+  2019. Starting in early 2020, I designed, built, and operated the platform spanning
+  ERP, operator workflows, and industrial machine control. The 2025 title change
+  formalized my existing responsibilities.
 
 highlights:
   - id: farm-control
@@ -87,6 +87,12 @@ highlights:
       Migrated a live Flask monolith to four FastAPI services on Google App Engine,
       allowing changes to shared Python libraries to roll out one service at a time.
       Built a typed MongoDB data layer with PyMongo and Pydantic for reuse across services.
+  - id: redis-routing
+    category: Platform Architecture and Operations
+    tags: [backend, distributed]
+    text: >
+      Used Redis to distribute messages across cloud service instances. Each server
+      forwarded them to clients based on their farm and channel subscriptions.
   - id: simulation
     category: Platform Architecture and Operations
     tags: [backend, distributed]

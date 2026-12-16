@@ -6,5 +6,5 @@ sections:
       include: [resume-as-code, latte, estuary]
   - skills:
       tags: [backend]
-      include: [backend, languages, infra]
+      include: [backend, languages, systems, infra]
   - education

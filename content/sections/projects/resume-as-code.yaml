@@ -1,7 +1,5 @@
 name: Resume as Code
 url: https://github.com/idontstartfires/resume
 summary: >
-  Built a FastAPI app that assembles résumés from separate YAML files for
-  experience, projects, skills, and education. Layout files set section order
-  and filter content by tag. The app renders live HTML previews and exports
-  each version to PDF.
+  Built the FastAPI app that generated this résumé. It selects highlights by tag
+  from a shared YAML library and uses Playwright to render each version as a PDF.
